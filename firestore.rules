@@ -1,0 +1,24 @@
+## Rekap Progres Minggu 1 — Backend (Firebase & Database)
+**Penanggung jawab:** Fachri (Backend 2 — Database & Data Management)
+**Project Firebase:** `LangkahKu` (`langkahku-22004`) — Spark Plan
+
+### Hasil yang Sudah Selesai
+1. **Konfigurasi Layanan Firebase:**
+   - Firebase Authentication (Email/Password) sudah diaktifkan.
+   - Cloud Firestore database `(default)` sudah aktif.
+   - Izin IAM untuk service account (`firebase-adminsdk`) sudah dikonfigurasi.
+2. **Keamanan & Akses Role:**
+   - Rancangan 3 role (`Guest`, `User`, `Admin`) sudah disepakati (default register: `'user'`, role `'admin'` hanya diset manual di console, tidak ada password disimpan di Firestore).
+   - File `firestore.rules` awal sudah disusun dan dipublikasikan.
+3. **Skema Database & Contoh Data (Seed Data):**
+   - Struktur koleksi & relasi sudah dikunci: `users`, `categories`, `tutorials` (subkoleksi `steps`), `favorites`, dan `progress`.
+   - Data awal berhasil di-seed otomatis via `seed.js`: **5 kategori utama** dan **3 contoh tutorial lengkap** (masing-masing 3 langkah di subkoleksi `steps`).
+4. **Model Data Dart:**
+   - 6 file model sudah dibuat dan siap diintegrasikan di `lib/models/`:
+     `category_model.dart`, `step_model.dart`, `tutorial_model.dart`, `user_model.dart`, `favorite_model.dart`, `progress_model.dart`.
+5. **Dokumentasi:**
+   - Dokumentasi struktur koleksi, field, tipe data, relasi, dan hasil diskusi akses database sudah dirangkum di `docs/DATABASE_DESIGN.md`.
+
+### Catatan untuk Minggu 2 / Integrasi
+- File rahasia (`serviceAccountKey.json`) disimpan lokal dan tidak di-upload ke GitHub.
+- Koneksi `flutterfire configure` dan penyesuaian import di `lib/models/` akan dilanjutkan setelah kerangka proyek Flutter dari frontend siap.
