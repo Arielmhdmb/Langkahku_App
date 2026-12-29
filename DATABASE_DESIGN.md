@@ -71,6 +71,73 @@ Menyimpan progres penyelesaian tutorial pengguna.
 
 ## 2. Hubungan Data (Relasi)
 
+### Diagram Relasi Database (ERD)
+
+```mermaid
+erDiagram
+    CATEGORIES {
+        string id PK
+        string name
+        string icon
+        number order
+    }
+
+    TUTORIALS {
+        string tutorialId PK
+        string title
+        string description
+        string categoryId FK
+        string coverImage
+        string difficulty
+        string estimatedTime
+        array preparation
+        array keywords
+        number totalSteps
+        boolean isPublished
+        timestamp updatedAt
+    }
+
+    STEPS {
+        string stepId PK "subkoleksi tutorials/{id}/steps"
+        number stepNumber
+        string title
+        string description
+        string imageUrl
+        string tips
+        string warning
+    }
+
+    USERS {
+        string uid PK
+        string name
+        string email
+        string role "'user' | 'admin'"
+        timestamp createdAt
+    }
+
+    FAVORITES {
+        string favId PK "{uid}_{tutorialId}"
+        string userId FK
+        string tutorialId FK
+        timestamp addedAt
+    }
+
+    PROGRESS {
+        string progressId PK "{uid}_{tutorialId}"
+        string userId FK
+        string tutorialId FK
+        number lastStep
+        boolean isCompleted
+        timestamp updatedAt
+    }
+
+    CATEGORIES ||--o{ TUTORIALS : "memiliki"
+    TUTORIALS ||--|{ STEPS : "berisi subkoleksi"
+    USERS ||--o{ FAVORITES : "menyimpan"
+    TUTORIALS ||--o{ FAVORITES : "difavoritkan"
+    USERS ||--o{ PROGRESS : "mencatat"
+    TUTORIALS ||--o{ PROGRESS : "dilacak di"
+
 - **1 `categories` → banyak `tutorials`** (melalui field `categoryId`).
 - **1 `tutorials` → banyak `steps`** (subkoleksi di dalam dokumen tutorial).
 - **1 `users` → banyak `favorites` & `progress`** (melalui field `userId`, masing-masing merujuk ke `tutorialId`).
@@ -101,3 +168,4 @@ File model siap dipindahkan ke `lib/models/` setelah proyek Flutter tersedia:
 - `user_model.dart`
 - `favorite_model.dart`
 - `progress_model.dart`
+```
